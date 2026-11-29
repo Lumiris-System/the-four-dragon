@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Four Dragons – Dossier de reprise du casino</title>
+<meta name="description" content="Dossier de reprise du casino : événements, blanchiment encadré, fights inter-groupes, cartes d’accès, VIP et braquage RP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#1c0709;--felt2:#2e0d10;--ink:#0d0305;--paper:#f2e8d5;--mute:#c4a58c;--chip:#d4222a;--brass:#d6a84b;--yellow:#ffe600;--line:rgba(242,232,213,.16);
+--serif:Cinzel,"Trajan Pro",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--felt);color:var(--paper);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(13,3,5,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:auto;padding:.7rem 1.25rem;display:flex;gap:1.25rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav-in b{font:700 1.05rem var(--serif);margin-right:auto;padding-right:1rem}
+.nav-in a{text-decoration:none;color:var(--mute);font-size:.9rem}
+.nav-in a:hover{color:var(--paper)}
+main,.hero-in{max-width:1120px;margin:auto;padding:0 1.25rem}
+.hero{background:linear-gradient(rgba(13,3,5,.78),rgba(13,3,5,.9)),url(images/hall.jpg) center/cover;border-bottom:4px solid var(--chip)}
+.hero-in{padding-top:clamp(2.5rem,7vw,5rem);padding-bottom:clamp(2.5rem,6vw,4.5rem);display:grid;gap:2rem;justify-items:center;text-align:center}
+.arch{width:min(100%,760px);aspect-ratio:2/1;border-radius:380px 380px 0 0;border:6px dotted var(--brass);box-shadow:0 0 28px rgba(214,168,75,.45),inset 0 0 40px rgba(214,168,75,.25);background:rgba(13,3,5,.7);display:flex;align-items:center;justify-content:center;padding:1rem 12%}
+.arch h1{margin:0;font:900 clamp(1.7rem,7.2vw,4.6rem)/1.02 var(--serif);color:var(--yellow);text-shadow:0 0 18px rgba(255,230,0,.45);letter-spacing:.02em}
+.sub{font:500 clamp(1.1rem,3vw,1.6rem) var(--serif);color:var(--brass);margin:0}
+.hero p.lead{max-width:50ch}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;color:var(--mute);font-size:.95rem;border-top:1px solid var(--line);padding-top:1rem}
+.meta strong{color:var(--paper);font-weight:600}
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-bottom:1px solid var(--line)}
+h2{font:700 clamp(1.9rem,4.5vw,3rem)/1.1 var(--serif);margin:0 0 1.5rem}
+h3{font:600 1.15rem var(--sans);margin:2rem 0 .6rem}
+p{margin:.6rem 0;max-width:68ch}
+ul,ol{padding-left:1.2rem;max-width:68ch}
+li{margin:.35rem 0}
+li::marker{color:var(--brass)}
+.cols{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.note{border-left:3px solid var(--brass);padding:.2rem 0 .2rem 1rem;color:#ecdcc2;max-width:68ch;margin:1.25rem 0}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.97rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);font-weight:600;color:var(--brass)}
+tr:last-child td{border-bottom:0}
+.win{color:#7fd6a0;font-weight:600}.lose{color:#ff8a8f;font-weight:600}
+.ph{color:var(--brass)}
+.gal{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--ink)}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{padding:.6rem .9rem;font-size:.9rem;color:var(--mute)}
+.gal .wide{grid-column:1/-1}
+/* cartes d'accès */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1.5rem 0}
+.card{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1.586;border-radius:10px;padding:.9rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--felt2);border:1px solid var(--line);color:var(--paper);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px)}
+.card:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.card[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.card .t{font:700 1.2rem var(--serif)}
+.card .s{font-size:.8rem;opacity:.75}
+.card::before{content:"";width:28px;height:20px;border-radius:4px;background:var(--brass)}
+.card[aria-pressed=true]::before{background:var(--chip)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem}
+.zone{padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;display:flex;justify-content:space-between;gap:1rem;color:var(--mute);transition:background .2s,color .2s}
+.zone.ok{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+.zone span{font-size:.85rem}
+.ol{counter-reset:s;list-style:none;padding:0;max-width:none;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ol li{counter-increment:s;border:1px solid var(--line);border-radius:6px;padding:1rem 1rem 1rem 3.2rem;position:relative;margin:0}
+.ol li::before{content:counter(s);position:absolute;left:1rem;top:.9rem;font:700 1.6rem/1 var(--serif);color:var(--chip)}
+footer{padding:3rem 1.25rem;text-align:center;color:var(--mute);font-size:.95rem}
+footer b{font:700 1.4rem var(--serif);color:var(--paper);display:block;margin-bottom:.3rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><nav class="nav-in" aria-label="Sections">
+<b>The Four Dragons</b>
+<a href="#concept">Concept</a><a href="#lieu">Le lieu</a><a href="#equipe">Équipe</a><a href="#evenements">Événements</a><a href="#blanchiment">Blanchiment</a><a href="#fights">Fights</a><a href="#acces">Cartes d’accès</a><a href="#vip">VIP</a><a href="#braquage">Braquage</a><a href="#staff">Demandes</a>
+</nav></header>
+
+<div class="hero"><div class="hero-in">
+<div class="arch"><h1>The Four Dragons</h1></div>
+<p class="sub">Dossier de reprise du casino</p>
+<p class="lead">Un lieu où l’on joue, où l’on négocie et où l’on règle ses comptes, sous des règles claires pour que tout le serveur s’amuse.</p>
+<div class="meta"><span><strong>Porteur du projet</strong> Jake Walker</span><span><strong>Serveur</strong> <span class="ph">[Nom du serveur]</span></span><span><strong>Déposé le</strong> <span class="ph">[JJ/MM/AAAA]</span></span></div>
+</div></div>
+
+<main>
+
+<section id="porteur">
+<h2>Le porteur du projet</h2>
+<div class="cols">
+<div>
+<p><strong>Jake Walker</strong><br>
+Né le 22 février 1999 à Los Santos<br>
+Âge RP : 27 ans<br>
+Discord : <span class="ph">_nosql</span><br>
+Ancienneté sur le serveur : <span class="ph">1 jour</span></p>
+<p>Parcours : voiturier, puis croupier, puis responsable de salle et organisateur d’événements dans le milieu du jeu.</p>
+<p>Objectif : offrir au serveur un lieu vivant, avec du contenu RP régulier, équilibré et accessible aux légaux comme aux illégaux.</p>
+</div>
+<div>
+<h3>Son histoire</h3>
+<p>Jake Walker naît le 22 février 1999 à Los Santos, dans une famille modeste de Davis. Sa mère est infirmière de nuit, son père croupier dans un petit cercle de jeu de la ville. Enfant, Jake passe ses soirées dans l’arrière-salle de ce cercle, à regarder les cartes passer de main en main. Il y apprend très tôt les règles des jeux, mais surtout à lire les gens : celui qui bluffe, celui qui perd pied, celui qui ment.</p>
+<p>À 19 ans, il perd son père, qui laisse derrière lui plus de dettes que de souvenirs. Jake prend alors tous les petits boulots qui se présentent : voiturier devant un grand hôtel, serveur, videur occasionnel. Il retient une leçon : dans cette ville, tout le monde a besoin d’un endroit où se retrouver, et celui qui tient cet endroit détient plus de pouvoir qu’il n’y paraît.</p>
+<p>À 22 ans, il décroche une place de croupier dans un casino de Vinewood. Sa mémoire, son calme et son sens du contact le font remarquer. Il devient responsable de salle puis organisateur de soirées, et croise des clients de tous bords : hommes d’affaires, joueurs endettés, membres de groupes dont on ne prononce pas le nom. Il sert de médiateur, apaise les tensions et apprend à ne jamais prendre parti.</p>
+<p>À 25 ans, il quitte son poste après avoir vu un patron brader l’établissement et ses employés pour de l’argent facile. Il se jure qu’un jour il aura son propre casino, ouvert à tous, avec des règles justes et des soirées dont on parle pendant des semaines.</p>
+<p>Aujourd’hui, Jake Walker veut reprendre The Four Dragons. Pour lui, le casino doit rester un terrain neutre : on peut y jouer, y négocier et même s’y affronter, mais sous des règles que tout le monde connaît et respecte.</p>
+</div>
+</div>
+</section>
+
+<section id="concept">
+<h2>Concept</h2>
+<p>Le casino devient un lieu central du serveur, à double visage.</p>
+<div class="cols">
+<div><h3>Façade légale</h3><p>Casino de luxe, soirées, tournois, spectacles, restauration et événements privés.</p></div>
+<div><h3>Face cachée</h3><p>Point de blanchiment contrôlé, terrain de rivalité entre groupes et cible possible d’un braquage encadré.</p></div>
+</div>
+<h3>Objectifs</h3>
+<ul>
+<li>Créer un lieu de RP permanent et attractif.</li>
+<li>Organiser 1 à 2 événements par semaine.</li>
+<li>Offrir aux groupes illégaux un blanchiment avec des règles claires.</li>
+<li>Départager les groupes par des combats organisés.</li>
+<li>Structurer le lieu avec des cartes d’accès et un statut VIP.</li>
+<li>Permettre un braquage RP sérieux et équilibré.</li>
+</ul>
+</section>
+
+<section id="lieu">
+<h2>Le lieu</h2>
+<p>Le casino The Four Dragons joue la carte de l’Asie impériale : dragons dorés, lanternes, rouge profond. Cette identité guide les soirées thématiques, les tenues VIP et les affiches des événements.</p>
+<div class="gal">
+<figure class="wide"><img src="images/entree.jpg" alt="Entrée du casino avec colonnes rouges et bas-relief de dragons dorés" loading="lazy"><figcaption>Entrée du casino</figcaption></figure>
+<figure><img src="images/enseigne.jpg" alt="Enseigne The Four Dragons entre deux têtes de dragon dorées" loading="lazy"><figcaption>L’enseigne</figcaption></figure>
+<figure><img src="images/hall.jpg" alt="Hall rouge avec statue de guerrier et véhicule exposé" loading="lazy"><figcaption>Le hall et son véhicule exposé</figcaption></figure>
+<figure class="wide"><img src="images/salle.jpg" alt="Salle de jeux vue à travers le grand panneau doré de dragons" loading="lazy"><figcaption>Vue sur la salle de jeux</figcaption></figure>
+</div>
+</section>
+
+<section id="equipe">
+<h2>Organisation et équipe</h2>
+<div class="tw"><table>
+<tr><th>Poste</th><th>Rôle</th><th>Effectif</th></tr>
+<tr><td>Directeur (Jake Walker)</td><td>Direction, relations avec les groupes, validation des événements</td><td>1</td></tr>
+<tr><td>Directeur adjoint / gérant</td><td>Gestion quotidienne, planning, comptabilité</td><td>1</td></tr>
+<tr><td>Responsable événementiel</td><td>Soirées, tournois et scènes</td><td>1–2</td></tr>
+<tr><td>Chef de la sécurité</td><td>Contrôle des accès, gestion des incidents</td><td>1</td></tr>
+<tr><td>Agents de sécurité</td><td>Surveillance, fouille, accompagnement des VIP</td><td>3–5</td></tr>
+<tr><td>Croupiers</td><td>Tables de jeux RP</td><td>4–6</td></tr>
+<tr><td>Hôtes et barmans</td><td>Accueil, bar, service VIP</td><td>3–5</td></tr>
+</table></div>
+<p>Recrutement par formulaire et entretien RP, une semaine d’essai, charte interne signée (confidentialité RP, règles anti-abus).</p>
+</section>
+
+<section id="evenements">
+<h2>Événements et scènes RP</h2>
+<div class="tw"><table>
+<tr><th>Événement</th><th>Fréquence</th><th>Description</th></tr>
+<tr><td>Soirée poker / blackjack</td><td>Hebdomadaire</td><td>Tournoi avec mise d’entrée, cagnotte et classement</td></tr>
+<tr><td>Soirée Prestige (VIP)</td><td>Bimensuelle</td><td>Dress code, enchères, rencontres d’affaires</td></tr>
+<tr><td>Soirée thématique</td><td>Mensuelle</td><td>Années 80, Gatsby, Western, Noir et Blanc</td></tr>
+<tr><td>Concert / spectacle</td><td>Mensuelle</td><td>Chanteurs, DJ et danseurs RP</td></tr>
+<tr><td>Vente aux enchères</td><td>Mensuelle</td><td>Véhicules, objets rares, biens immobiliers RP</td></tr>
+<tr><td>Roue de la fortune</td><td>Mensuelle</td><td>Lots RP : cartes VIP, véhicules, tenues</td></tr>
+</table></div>
+<h3>Scènes proposées aux joueurs</h3>
+<ul>
+<li>Rendez-vous d’affaires discrets dans les salons privés.</li>
+<li>Négociations entre groupes, avec le casino comme terrain neutre.</li>
+<li>Infiltrations de policiers ou de journalistes.</li>
+<li>Intrigues, trahisons et séduction aux tables.</li>
+<li>Enquêtes sur des fraudes, des tricheries ou des disparitions.</li>
+<li>Quêtes RP déclenchées par le casino, par exemple retrouver un joueur endetté.</li>
+</ul>
+</section>
+
+<section id="blanchiment">
+<h2>Blanchiment d’argent</h2>
+<p class="note">Le blanchiment est un outil de jeu : équilibré, tracé côté staff et générateur de RP.</p>
+<p>Les groupes passent leur argent sale par l’achat puis le rachat de jetons, les paris aux tables et les prestations du casino (soirées privées, salons). Le casino prélève une commission.</p>
+<div class="tw"><table>
+<tr><th>Paramètre</th><th>Valeur proposée</th></tr>
+<tr><td>Commission de base</td><td>20 %</td></tr>
+<tr><td>Plafond quotidien par groupe</td><td class="ph">[à définir avec le staff]</td></tr>
+<tr><td>Plafond hebdomadaire global</td><td class="ph">[à définir avec le staff]</td></tr>
+<tr><td>Délai de traitement</td><td>15 à 30 minutes RP</td></tr>
+<tr><td>Interlocuteur</td><td>Direction ou gérant, jamais un simple croupier</td></tr>
+</table></div>
+<h3>Avantages liés aux fights</h3>
+<div class="tw"><table>
+<tr><th>Résultat</th><th>Effet sur la commission (1 semaine)</th></tr>
+<tr><td>Groupe vainqueur du cycle</td><td class="win">−5 % (soit 15 %)</td></tr>
+<tr><td>Groupe finaliste</td><td>Taux normal (20 %)</td></tr>
+<tr><td>Groupe vaincu</td><td class="lose">+5 % (soit 25 %)</td></tr>
+<tr><td>Groupe non participant</td><td>Taux normal, sans avantage</td></tr>
+</table></div>
+<p>Bonus possibles : priorité de réservation des salons privés, plafond légèrement relevé, titre RP « Maître du Casino » du mois.</p>
+<h3>Garde-fous</h3>
+<ul>
+<li>Bonus temporaires et non cumulables au-delà d’un cycle.</li>
+<li>Aucun groupe ne garde l’avantage plus de 2 cycles de suite.</li>
+<li>Chaque montant blanchi est journalisé et consultable par le staff.</li>
+</ul>
+</section>
+
+<section id="fights">
+<h2>Fights inter-groupes</h2>
+<p>Les groupes se départagent sur un ring plutôt que dans la rue. Cela crée du spectacle et de la tension saine, sans guerre ouverte.</p>
+<div class="cols">
+<div><h3>Format</h3><ul>
+<li>Lieu : arène ou sous-sol du casino.</li>
+<li>Formats : 1v1, 3v3 ou 5v5 selon l’activité.</li>
+<li>Corps à corps ; armes interdites sauf format annoncé à l’avance.</li>
+<li>Arbitre du casino et un représentant par groupe.</li>
+<li>Inscription 48 h avant, avec la liste des combattants.</li>
+<li>Paris possibles sur les combattants.</li>
+</ul></div>
+<div><h3>Fair-play</h3><ul>
+<li>Sortir de la zone en plein combat vaut défaite.</li>
+<li>FearRP et PainRP respectés : un joueur K.O. est hors combat.</li>
+<li>Pas de vengeance hors du ring sans scène RP préalable.</li>
+<li>Résultat définitif pour le cycle.</li>
+<li>Triche, intervention extérieure ou insulte HRP : disqualification.</li>
+</ul></div>
+</div>
+<h3>Déroulement</h3>
+<ol class="ol">
+<li>Annonce du fight (affiches, rumeurs RP).</li>
+<li>Ouverture des paris.</li>
+<li>Combats.</li>
+<li>Remise des récompenses : taux, priorités, titres.</li>
+<li>Après-fight au bar du casino.</li>
+</ol>
+</section>
+
+<section id="acces">
+<h2>Cartes d’accès et doorlock</h2>
+<p>Chaque zone est protégée par un doorlock qui s’ouvre avec la bonne carte, un item en inventaire. Choisis une carte pour voir les zones qu’elle ouvre.</p>
+<div class="cards" role="group" aria-label="Types de cartes">
+<button class="card" data-k="membre" aria-pressed="true"><span class="t">Membre</span><span class="s">Clients inscrits</span></button>
+<button class="card" data-k="vip" aria-pressed="false"><span class="t">VIP</span><span class="s">Clients prestigieux</span></button>
+<button class="card" data-k="staff" aria-pressed="false"><span class="t">Staff</span><span class="s">Employés</span></button>
+<button class="card" data-k="secu" aria-pressed="false"><span class="t">Sécurité</span><span class="s">Agents</span></button>
+<button class="card" data-k="dir" aria-pressed="false"><span class="t">Direction</span><span class="s">Directeur, gérant</span></button>
+<button class="card" data-k="coffre" aria-pressed="false"><span class="t">Coffre</span><span class="s">Directeur + 1 secours</span></button>
+</div>
+<div class="zones" id="zones" aria-live="polite"></div>
+<h3>Spécifications techniques</h3>
+<ul>
+<li>Items : <code>casino_card_member</code>, <code>casino_card_vip</code>, <code>casino_card_staff</code>, <code>casino_card_security</code>, <code>casino_card_director</code>, <code>casino_card_vault</code>.</li>
+<li>Métadonnées : nom du titulaire, numéro unique, niveau d’accès, date d’émission, date d’expiration (optionnelle).</li>
+<li>Doorlock : chaque porte liée à un ou plusieurs items autorisés (<code>ox_doorlock</code>, <code>qb-doorlock</code> ou équivalent).</li>
+<li>Logs : porte, titulaire et heure pour chaque ouverture.</li>
+<li>Révocation d’une carte perdue, volée ou retirée, par son numéro.</li>
+<li>Émission depuis un poste administratif réservé à la direction.</li>
+</ul>
+</section>
+
+<section id="vip">
+<h2>VIP et carte de membre</h2>
+<div class="cols">
+<div><h3>Carte Membre</h3>
+<p>Prix : <span class="ph">[à définir]</span> · Validité illimitée ou mensuelle.</p>
+<ul><li>Accès aux salles de jeux.</li><li>Tarifs réduits sur les consommations.</li><li>Invitations aux evenements.</li></ul></div>
+<div><h3>Carte VIP</h3>
+<p>Prix : <span class="ph">[à définir]</span> ou sur invitation · Validité mensuelle.</p>
+<ul><li>Salon VIP et tables privées.</li><li>Hôte attitré, boissons incluses.</li><li>Accès prioritaire aux soirées Prestige.</li><li>Réservation de salons pour réunions privées.</li><li>Enchères réservées.</li></ul></div>
+</div>
+<p>Attribution après vérification du casier RP et du comportement. Le casino peut refuser ou retirer une carte.</p>
+<p class="note">Le casino est un terrain neutre : aucun règlement de comptes entre groupes sans l’accord de la direction. Sanction : exclusion et révocation de la carte.</p>
+</section>
+
+<section id="braquage">
+<h2>Braquage RP</h2>
+<p class="note">Un événement majeur, rare et scénarisé, jamais un simple farm.</p>
+<div class="cols">
+<div><h3>Conditions</h3><ul>
+<li>Police en service : <span class="ph">[ex. 6]</span>.</li>
+<li>Sécurité du casino en service : <span class="ph">[ex. 2]</span>.</li>
+<li>Équipe de 4 à 6 braqueurs.</li>
+<li>1 braquage par semaine maximum.</li>
+<li>Préparation obligatoire : repérage, informations, matériel.</li>
+</ul></div>
+<div><h3>Butin</h3><ul>
+<li>Argent sale, jetons et objets de valeur RP.</li>
+<li>Montant plafonné pour protéger l’économie.</li>
+<li>Une partie des jetons est tracée et non blanchissable tout de suite.</li>
+</ul></div>
+</div>
+<h3>Déroulé type</h3>
+<ol class="ol">
+<li>Repérage des rondes, horaires et salle de contrôle.</li>
+<li>Obtention d’une carte : vol, corruption ou copie.</li>
+<li>Désactivation de l’alarme et des caméras.</li>
+<li>Infiltration avec la carte ou par crochetage.</li>
+<li>Coffre : carte Coffre et une étape de plus (code, thermite, perceuse).</li>
+<li>Récupération du butin sous alarme silencieuse.</li>
+<li>Fuite et poursuite RP.</li>
+</ol>
+<h3>Règles RP</h3>
+<ul>
+<li>FearRP obligatoire envers otages et personnel, avec un nombre d’otages maximum <span class="ph">[X]</span>.</li>
+<li>La direction peut négocier avec les braqueurs.</li>
+<li>Après le braquage, fermeture temporaire pour enquête interne, avec scène RP.</li>
+<li>La direction ne bloque pas les braquages légitimes, ne favorise aucun groupe et ne fait pas de métagaming avec caméras ou logs.</li>
+</ul>
+</section>
+
+<section id="reglement">
+<h2>Règlement intérieur</h2>
+<ol>
+<li>Respect de tous les clients et employés.</li>
+<li>Pas d’arme sortie dans l’enceinte, sauf police ou événement autorisé.</li>
+<li>Pas de règlement de comptes entre groupes sans accord de la direction.</li>
+<li>Pas de triche aux tables, sauf RP scénarisée et jouée.</li>
+<li>Tenue correcte dans les zones VIP.</li>
+<li>Sanctions : avertissement, exclusion temporaire, retrait de carte, bannissement RP.</li>
+<li>Décisions de la direction définitives, sauf recours auprès du staff du serveur.</li>
+</ol>
+</section>
+
+<section id="staff">
+<h2>Demandes au staff</h2>
+<div class="tw"><table>
+<tr><th>Demande</th><th>Détails</th></tr>
+<tr><td>Activité illégale encadrée</td><td>Blanchiment avec plafonds et logs</td></tr>
+<tr><td>Items de cartes d’accès</td><td>6 types avec métadonnées</td></tr>
+<tr><td>Doorlock du casino</td><td>Portes configurées avec les items autorisés</td></tr>
+<tr><td>Zone d’arène</td><td>Local dédié ou zone aménagée</td></tr>
+<tr><td>Scénario de braquage</td><td>Validation du cadre, du butin et des conditions</td></tr>
+<tr><td>Système de paris</td><td>Pour les fights et tournois, si possible</td></tr>
+<tr><td>Panel de gestion</td><td>Émission et révocation des cartes</td></tr>
+<tr><td>Communication</td><td>Annonces des événements sur le Discord</td></tr>
+</table></div>
+<h3>Transparence</h3>
+<ul>
+<li>Rapport mensuel : activité, événements, incidents, chiffres de blanchiment.</li>
+<li>Accès aux logs en cas de litige.</li>
+<li>Retrait de la gestion possible en cas de non-respect des règles.</li>
+</ul>
+<h3>Plan de lancement</h3>
+<div class="tw"><table>
+<tr><th>Phase</th><th>Durée</th><th>Actions</th></tr>
+<tr><td>Préparation</td><td>1 semaine</td><td>Recrutement, cartes, doorlock, règlement</td></tr>
+<tr><td>Ouverture</td><td>1 semaine</td><td>Soirée d’inauguration, cartes Membre</td></tr>
+<tr><td>Lancement</td><td>2 semaines</td><td>Tournois, VIP, début du blanchiment</td></tr>
+<tr><td>Fights et braquage</td><td>À partir du 2e mois</td><td>Premier cycle de fights, ouverture du braquage</td></tr>
+<tr><td>Suivi</td><td>Continu</td><td>Bilans et ajustements avec le staff et les joueurs</td></tr>
+</table></div>
+</section>
+
+<section id="engagement" style="border-bottom:0">
+<h2>Engagement</h2>
+<p>Je, soussigné Jake Walker, m’engage à gérer le casino dans le respect du règlement du serveur, à rester impartial envers tous les groupes et joueurs, à garantir un RP de qualité, à accepter les contrôles du staff et à laisser la place en cas d’inactivité prolongée ou de manquement grave.</p>
+</section>
+</main>
+
+<footer><b>The Four Dragons · Jake Walker</b>Disponible pour un entretien ou toute modification demandée.</footer>
+
+<script>
+(function(){
+var Z=["Hall d’entrée","Salles de jeux","Salon VIP","Backstage","Salle de contrôle","Bureau de direction","Salle des coffres"];
+var A={membre:[0,1],vip:[0,1,2],staff:[0,1,3],secu:[0,1,3,4],dir:[0,1,2,3,4,5],coffre:[6]};
+var box=document.getElementById("zones");
+function show(k){
+ box.innerHTML="";
+ Z.forEach(function(z,i){
+  var ok=A[k].indexOf(i)>-1,d=document.createElement("div");
+  d.className="zone"+(ok?" ok":"");
+  d.innerHTML="<b>"+z+"</b><span>"+(ok?"Accès":"Fermé")+"</span>";
+  box.appendChild(d);
+ });
+}
+var btns=document.querySelectorAll(".card");
+btns.forEach(function(b){
+ b.addEventListener("click",function(){
+  btns.forEach(function(x){x.setAttribute("aria-pressed","false")});
+  b.setAttribute("aria-pressed","true");
+  show(b.dataset.k);
+ });
+});
+show("membre");
+})();
+</script>
+</body>
+</html>
