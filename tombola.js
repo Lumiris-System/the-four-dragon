@@ -305,9 +305,7 @@
         p.winnerPseudo ? " · " + p.winnerPseudo : ""
       ]);
     });
-    var box = el("div", { class: "tb-draw" }, [
-      el("h4", { text: "Tirage effectué le " + when(d.at) }),
-      winningLines,
+    var children = [el("h4", { text: "Tirage effectué le " + when(d.at) })].concat(winningLines, [
       el("p", { class: "tb-small", text: "Le tirage est vérifiable : l'empreinte ci-dessous a été publiée avant l'ouverture des ventes, la graine n'a été révélée qu'au tirage." }),
       el("p", { class: "mono", text: "Empreinte : " + t.commit }), el("p", { class: "mono", text: "Graine : " + d.seed }),
       el("p", { class: "tb-small", text: "Règle : " + d.algorithm }),
@@ -330,6 +328,7 @@
       } }),
       out
     ]);
+    var box = el("div", { class: "tb-draw" }, children);
     return box;
   }
 
