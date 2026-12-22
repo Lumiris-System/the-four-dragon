@@ -1,0 +1,1 @@
+window.TOMBOLA_API_URL = "https://tombola.luapilot.win";
