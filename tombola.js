@@ -108,7 +108,10 @@
     body.appendChild(bar);
     body.appendChild(el("p", { class: "tb-small", text: "Empreinte du tirage (publiée avant les ventes) : " + t.commit.slice(0, 16) + "…" }));
     if (t.status === "drawn" && t.draw) body.appendChild(drawBox(t));
-    else if (t.status === "open" && t.available > 0) body.appendChild(form(t));
+    else if (t.status === "open" && t.available > 0) {
+      body.appendChild(el("p", { class: "tb-small", text: "Chaque ticket validé donne une chance supplémentaire au tirage. Un gagnant ne peut remporter qu'un seul lot." }));
+      body.appendChild(form(t));
+    }
     else body.appendChild(note(t.status === "open" ? "Tous les tickets sont réservés ou vendus." : "Les ventes sont fermées. Le tirage aura lieu prochainement."));
     wrap.appendChild(body);
     return wrap;
@@ -313,16 +316,35 @@
         if (!window.crypto || !crypto.subtle) { showMsg(out, "Ton navigateur ne permet pas la vérification ici (HTTPS requis).", "err"); return; }
         sha256(d.seed).then(function (h1) {
           var pool = Array.from({ length: d.total }, function (_, i) { return i + 1; });
-          var checks = prizes.map(function (p, i) {
-            return sha256(d.seed + ":" + t.id + ":" + d.total + ":lot:" + (i + 1)).then(function (h) {
-              var remainingIndex = Number(BigInt("0x" + h.slice(0, 16)) % BigInt(pool.length));
-              var ticketNumber = pool.splice(remainingIndex, 1)[0];
-              return Number(p.ticket.split("-")[1]) === ticketNumber;
+          var checks = [];
+          var chain = Promise.resolve();
+          prizes.forEach(function (p, i) {
+            chain = chain.then(function () {
+              if (!pool.length) { checks.push(false); return; }
+              return sha256(d.seed + ":" + t.id + ":" + d.total + ":lot:" + (i + 1)).then(function (h) {
+                var remainingIndex = Number(BigInt("0x" + h.slice(0, 16)) % BigInt(pool.length));
+                var ticketNumber = pool.splice(remainingIndex, 1)[0];
+                var matches = Number(p.ticket.split("-").pop()) === ticketNumber;
+                if (d.algorithmVersion !== 2) { checks.push(matches); return; }
+                var excluded = Array.isArray(p.excludedTickets) ? p.excludedTickets.map(function (ticket) {
+                  return Number(String(ticket).split("-").pop());
+                }) : [];
+                var allowed = new Set(pool.concat(ticketNumber));
+                var validExclusions = excluded.length > 0
+                  && excluded.indexOf(ticketNumber) > -1
+                  && new Set(excluded).size === excluded.length
+                  && excluded.every(function (number) { return Number.isInteger(number) && allowed.has(number); });
+                if (validExclusions) {
+                  var excludedSet = new Set(excluded);
+                  pool = pool.filter(function (number) { return !excludedSet.has(number); });
+                }
+                checks.push(matches && validExclusions);
+              });
             });
           });
-          return Promise.all(checks).then(function (results) {
-            var good = h1 === t.commit && results.every(Boolean);
-            showMsg(out, good ? "✓ Vérifié : la graine correspond à l'empreinte publiée et tous les tickets gagnants sont calculés correctement." : "✗ Les contrôles ne correspondent pas. Préviens la direction.", good ? "good" : "err");
+          return chain.then(function () {
+            var good = h1 === t.commit && checks.every(Boolean);
+            showMsg(out, good ? "✓ Vérifié : la graine correspond à l'empreinte publiée, les tickets gagnants sont calculés correctement et chaque gagnant est retiré des lots suivants." : "✗ Les contrôles ne correspondent pas. Préviens la direction.", good ? "good" : "err");
           });
         });
       } }),
