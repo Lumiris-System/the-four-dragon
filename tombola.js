@@ -291,19 +291,40 @@
   }
   function drawBox(t) {
     var d = t.draw, out = el("div", { "aria-live": "polite" });
+    var prizes = Array.isArray(d.prizes) ? d.prizes : [{
+      label: "Lot gagnant",
+      name: t.description,
+      ticket: d.winningTicket,
+      winnerPseudo: d.winner
+    }];
+    var winningLines = prizes.map(function (p) {
+      return el("p", {}, [
+        el("b", { text: p.label + " : " + p.name }),
+        " — Ticket ",
+        el("span", { class: "tb-ticket win", text: p.ticket }),
+        p.winnerPseudo ? " · " + p.winnerPseudo : ""
+      ]);
+    });
     var box = el("div", { class: "tb-draw" }, [
       el("h4", { text: "Tirage effectué le " + when(d.at) }),
-      el("p", {}, ["Ticket gagnant : ", el("span", { class: "tb-ticket win", text: d.winningTicket }), d.winner ? " · " + d.winner : ""]),
+      winningLines,
       el("p", { class: "tb-small", text: "Le tirage est vérifiable : l'empreinte ci-dessous a été publiée avant l'ouverture des ventes, la graine n'a été révélée qu'au tirage." }),
       el("p", { class: "mono", text: "Empreinte : " + t.commit }), el("p", { class: "mono", text: "Graine : " + d.seed }),
       el("p", { class: "tb-small", text: "Règle : " + d.algorithm }),
       el("button", { class: "tb-btn ghost", type: "button", text: "Vérifier le tirage moi-même", onclick: function () {
         if (!window.crypto || !crypto.subtle) { showMsg(out, "Ton navigateur ne permet pas la vérification ici (HTTPS requis).", "err"); return; }
         sha256(d.seed).then(function (h1) {
-          return sha256(d.seed + ":" + t.id + ":" + d.total).then(function (h2) {
-            var idx = Number(BigInt("0x" + h2.slice(0, 16)) % BigInt(d.total));
-            var good = h1 === t.commit && Number(d.winningTicket.split("-")[1]) === idx + 1 && idx === d.index;
-            showMsg(out, good ? "✓ Vérifié : la graine correspond à l'empreinte publiée et le calcul donne bien le ticket " + d.winningTicket + "." : "✗ Les contrôles ne correspondent pas. Préviens la direction.", good ? "good" : "err");
+          var pool = Array.from({ length: d.total }, function (_, i) { return i + 1; });
+          var checks = prizes.map(function (p, i) {
+            return sha256(d.seed + ":" + t.id + ":" + d.total + ":lot:" + (i + 1)).then(function (h) {
+              var remainingIndex = Number(BigInt("0x" + h.slice(0, 16)) % BigInt(pool.length));
+              var ticketNumber = pool.splice(remainingIndex, 1)[0];
+              return Number(p.ticket.split("-")[1]) === ticketNumber;
+            });
+          });
+          return Promise.all(checks).then(function (results) {
+            var good = h1 === t.commit && results.every(Boolean);
+            showMsg(out, good ? "✓ Vérifié : la graine correspond à l'empreinte publiée et tous les tickets gagnants sont calculés correctement." : "✗ Les contrôles ne correspondent pas. Préviens la direction.", good ? "good" : "err");
           });
         });
       } }),
