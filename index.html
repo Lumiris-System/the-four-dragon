@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Four Dragons – Dossier de reprise du casino</title>
+    <title>The Four Dragons – Casino RP</title>
     <meta
       name="description"
-      content="Dossier de reprise du casino : événements, blanchiment encadré, fights inter-groupes, cartes d’accès, VIP et braquage RP."
+      content="Découvrez les jeux, les règles, les événements et les services du casino The Four Dragons."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -362,6 +362,146 @@
         display: block;
         margin-bottom: 0.3rem;
       }
+      .game-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .game-card {
+        all: unset;
+        box-sizing: border-box;
+        cursor: pointer;
+        min-height: 150px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.2rem;
+        background:
+          linear-gradient(145deg, rgba(214, 168, 75, 0.08), transparent 55%),
+          var(--felt2);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.15s, border-color 0.15s;
+      }
+      .game-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--brass);
+      }
+      .game-card[aria-selected="true"] {
+        border-color: var(--brass);
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .game-card strong {
+        font: 700 1.35rem var(--serif);
+      }
+      .game-card span {
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .game-card[aria-selected="true"] span {
+        color: #5d4b3d;
+      }
+      .game-card .game-symbol {
+        font: 700 2rem var(--serif);
+        color: var(--brass);
+      }
+      .game-card[aria-selected="true"] .game-symbol {
+        color: var(--chip);
+      }
+      .tutorial {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--felt2);
+        padding: 1.25rem;
+        margin-top: 1rem;
+      }
+      .tutorial[hidden] {
+        display: none;
+      }
+      .tutorial h3 {
+        margin-top: 0;
+        font: 700 1.5rem var(--serif);
+      }
+      .steps {
+        counter-reset: game-step;
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+        max-width: none;
+      }
+      .steps li {
+        counter-increment: game-step;
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1rem 1rem 1rem 3.2rem;
+        margin: 0;
+        min-height: 88px;
+      }
+      .steps li::before {
+        content: counter(game-step);
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brass);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .price-grid,
+      .menu-grid,
+      .job-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin: 1.25rem 0;
+      }
+      .price-card,
+      .menu-card,
+      .job-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--felt2);
+        padding: 1.1rem;
+      }
+      .price-card.gold { border-top: 4px solid #f1c40f; }
+      .price-card.ruby { border-top: 4px solid #e0115f; }
+      .price-card.jade { border-top: 4px solid #2ecc71; }
+      .price-card h3,
+      .menu-card h3,
+      .job-card h3 {
+        margin-top: 0;
+      }
+      .price {
+        display: block;
+        font: 700 1.45rem var(--serif);
+        color: var(--brass);
+        margin: 0.35rem 0;
+      }
+      .menu-card ul,
+      .job-card ul {
+        list-style: none;
+        padding: 0;
+      }
+      .menu-card li {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.8rem;
+        border-bottom: 1px solid var(--line);
+        padding: 0.55rem 0;
+      }
+      .menu-card li small {
+        grid-column: 1 / -1;
+        color: var(--mute);
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -378,127 +518,59 @@
       <nav class="nav-in" aria-label="Sections">
         <b>The Four Dragons</b>
         <a href="#concept">Concept</a><a href="#lieu">Le lieu</a
-        ><a href="#equipe">Équipe</a><a href="#evenements">Événements</a
-        ><a href="#blanchiment">Blanchiment</a><a href="#fights">Fights</a
-        ><a href="#acces">Cartes d’accès</a><a href="#vip">VIP</a
-        ><a href="#tombola">Tombola</a><a href="#braquage">Braquage</a
-        ><a href="#staff">Demandes</a>
+        ><a href="#jeux">Jeux</a><a href="#equipe">Équipe</a
+        ><a href="#evenements">Événements</a><a href="#bar">Bar</a
+        ><a href="#vip">Services VIP</a><a href="#tombola">Tombola</a
+        ><a href="#services">Services publics</a
+        ><a href="#reglement">Règlement</a>
       </nav>
     </header>
 
     <div class="hero">
       <div class="hero-in">
         <div class="arch"><h1>The Four Dragons</h1></div>
-        <p class="sub">Dossier de reprise du casino</p>
+        <p class="sub">Casino &amp; lieu de rencontre RP</p>
         <p class="lead">
-          Un lieu où l’on joue, où l’on négocie et où l’on règle ses comptes,
-          sous des règles claires pour que tout le serveur s’amuse.
+          Entre au casino, découvre les jeux, participe aux soirées et vis une
+          expérience RP dans un cadre élégant et respectueux.
         </p>
         <div class="meta">
-          <span><strong>Porteur du projet</strong> Jake Walker</span
-          ><span
-            ><strong>Serveur</strong> <span class="ph">One-Life FA</span></span
-          ><span
-            ><strong>Déposé le</strong> <span class="ph">29/11/2026</span></span
-          >
+          <span><strong>Direction</strong> Jake Walker</span>
+          <span><strong>Serveur</strong> <span class="ph">One-Life FA</span></span>
+          <span><strong>Ouverture</strong> <span class="ph">Soirées régulières</span></span>
         </div>
       </div>
     </div>
 
     <main>
-      <section id="porteur">
-        <h2>Le porteur du projet</h2>
-        <div class="cols">
-          <div>
-            <p>
-              <strong>Jake Walker</strong><br />
-              Né le 22 février 1999 à Los Santos<br />
-              Âge RP : 27 ans<br />
-              Discord : <span class="ph">_nosql</span><br />
-              Ancienneté sur le serveur : <span class="ph">1 jour</span>
-            </p>
-            <p>
-              Parcours : voiturier, puis croupier, puis responsable de salle et
-              organisateur d’événements dans le milieu du jeu.
-            </p>
-            <p>
-              Objectif : offrir au serveur un lieu vivant, avec du contenu RP
-              régulier, équilibré et accessible aux légaux comme aux illégaux.
-            </p>
-          </div>
-          <div>
-            <h3>Son histoire</h3>
-            <p>
-              Jake Walker naît le 22 février 1999 à Los Santos, dans une famille
-              modeste de Davis. Sa mère est infirmière de nuit, son père
-              croupier dans un petit cercle de jeu de la ville. Enfant, Jake
-              passe ses soirées dans l’arrière-salle de ce cercle, à regarder
-              les cartes passer de main en main. Il y apprend très tôt les
-              règles des jeux, mais surtout à lire les gens : celui qui bluffe,
-              celui qui perd pied, celui qui ment.
-            </p>
-            <p>
-              À 19 ans, il perd son père, qui laisse derrière lui plus de dettes
-              que de souvenirs. Jake prend alors tous les petits boulots qui se
-              présentent : voiturier devant un grand hôtel, serveur, videur
-              occasionnel. Il retient une leçon : dans cette ville, tout le
-              monde a besoin d’un endroit où se retrouver, et celui qui tient
-              cet endroit détient plus de pouvoir qu’il n’y paraît.
-            </p>
-            <p>
-              À 22 ans, il décroche une place de croupier dans un casino de
-              Vinewood. Sa mémoire, son calme et son sens du contact le font
-              remarquer. Il devient responsable de salle puis organisateur de
-              soirées, et croise des clients de tous bords : hommes d’affaires,
-              joueurs endettés, membres de groupes dont on ne prononce pas le
-              nom. Il sert de médiateur, apaise les tensions et apprend à ne
-              jamais prendre parti.
-            </p>
-            <p>
-              À 25 ans, il quitte son poste après avoir vu un patron brader
-              l’établissement et ses employés pour de l’argent facile. Il se
-              jure qu’un jour il aura son propre casino, ouvert à tous, avec des
-              règles justes et des soirées dont on parle pendant des semaines.
-            </p>
-            <p>
-              Aujourd’hui, Jake Walker veut reprendre The Four Dragons. Pour
-              lui, le casino doit rester un terrain neutre : on peut y jouer, y
-              négocier et même s’y affronter, mais sous des règles que tout le
-              monde connaît et respecte.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section id="concept">
-        <h2>Concept</h2>
-        <p>Le casino devient un lieu central du serveur, à double visage.</p>
+        <h2>Bienvenue au Four Dragons</h2>
+        <p>
+          The Four Dragons est un établissement de divertissement RP ouvert aux
+          joueurs, aux sociétés et aux services publics du serveur.
+        </p>
         <div class="cols">
           <div>
-            <h3>Façade légale</h3>
+            <h3>Un lieu sécurisé</h3>
             <p>
-              Casino de luxe, soirées, tournois, spectacles, restauration et
-              événements privés.
+              Des règles claires, une direction identifiable et un accueil
+              encadré pour les visiteurs comme pour les événements.
             </p>
           </div>
           <div>
-            <h3>Face cachée</h3>
+            <h3>Une expérience publique</h3>
             <p>
-              Point de blanchiment contrôlé, terrain de rivalité entre groupes
-              et cible possible d’un braquage encadré.
+              Jeux de table, soirées thématiques, spectacles, restauration et
+              services VIP dans un cadre luxueux.
             </p>
           </div>
         </div>
-        <h3>Objectifs</h3>
+        <h3>Nos engagements</h3>
         <ul>
-          <li>Créer un lieu de RP permanent et attractif.</li>
-          <li>Organiser 1 à 2 événements par semaine.</li>
-          <li>
-            Offrir aux groupes illégaux un blanchiment avec des règles claires.
-          </li>
-          <li>Départager les groupes par des combats organisés.</li>
-          <li>Structurer le lieu avec des cartes d’accès et un statut VIP.</li>
-          <li>Permettre un braquage RP sérieux et équilibré.</li>
+          <li>Respect des règles du serveur et du règlement intérieur.</li>
+          <li>Accueil impartial de tous les joueurs et des groupes légaux.</li>
+          <li>Organisation régulière d’activités publiques.</li>
+          <li>Direction joignable en cas d’incident ou de demande officielle.</li>
         </ul>
       </section>
 
@@ -546,57 +618,164 @@
       </section>
 
       <section id="equipe">
-        <h2>Organisation et équipe</h2>
-        <div class="tw">
-          <table>
-            <tr>
-              <th>Poste</th>
-              <th>Rôle</th>
-              <th>Effectif</th>
-            </tr>
-            <tr>
-              <td>Directeur (Jake Walker)</td>
-              <td>
-                Direction, relations avec les groupes, validation des événements
-              </td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>Directeur adjoint / gérant</td>
-              <td>Gestion quotidienne, planning, comptabilité</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>Responsable événementiel</td>
-              <td>Soirées, tournois et scènes</td>
-              <td>1–2</td>
-            </tr>
-            <tr>
-              <td>Chef de la sécurité</td>
-              <td>Contrôle des accès, gestion des incidents</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>Agents de sécurité</td>
-              <td>Surveillance, fouille, accompagnement des VIP</td>
-              <td>3–5</td>
-            </tr>
-            <tr>
-              <td>Croupiers</td>
-              <td>Tables de jeux RP</td>
-              <td>4–6</td>
-            </tr>
-            <tr>
-              <td>Hôtes et barmans</td>
-              <td>Accueil, bar, service VIP</td>
-              <td>3–5</td>
-            </tr>
-          </table>
-        </div>
+        <h2>Notre équipe</h2>
         <p>
-          Recrutement par formulaire et entretien RP, une semaine d’essai,
-          charte interne signée (confidentialité RP, règles anti-abus).
+          La direction accueille les visiteurs, encadre les employés et veille
+          au respect du règlement. Tout le RP se déroule en jeu sur FiveM ;
+          Discord est utilisé pour les annonces, les cartes et les recrutements.
         </p>
+        <div class="job-grid">
+          <article class="job-card">
+            <h3>Le Dragon Impérial</h3>
+            <p>Direction générale du casino et validation des activités importantes.</p>
+          </article>
+          <article class="job-card">
+            <h3>Gardien du Trône</h3>
+            <p>Direction adjacente et gestion des décisions quotidiennes.</p>
+          </article>
+          <article class="job-card">
+            <h3>Croupiers d’Or</h3>
+            <p>Tiennent les tables de jeux, annoncent les tours et contrôlent les mises.</p>
+          </article>
+          <article class="job-card">
+            <h3>Hôtes du Pavillon</h3>
+            <p>Accueil, bar, réservations et service des salons.</p>
+          </article>
+        </div>
+        <h3>Postes ouverts au recrutement</h3>
+        <div class="job-grid">
+          <article class="job-card">
+            <h3>Responsable événementiel</h3>
+            <p><strong>Effectif :</strong> 1 à 2</p>
+            <p>Organise les soirées, tournois et scènes RP.</p>
+          </article>
+          <article class="job-card">
+            <h3>Agent de sécurité</h3>
+            <p><strong>Effectif :</strong> 3 à 5</p>
+            <p>Surveillance, fouille autorisée, accueil et accompagnement des VIP.</p>
+          </article>
+          <article class="job-card">
+            <h3>Croupier</h3>
+            <p><strong>Effectif :</strong> 4 à 6</p>
+            <p>Animation des tables de Blackjack, Poker et Roulette.</p>
+          </article>
+          <article class="job-card">
+            <h3>Hôte / Barman</h3>
+            <p><strong>Effectif :</strong> 3 à 5</p>
+            <p>Accueil du public, bar et service VIP.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="jeux">
+        <h2>Nos jeux</h2>
+        <p>
+          Choisis un jeu pour découvrir ses règles et ses premières stratégies.
+          Les mises, les tours et les gains sont confirmés par le croupier RP.
+        </p>
+        <div class="game-grid" role="tablist" aria-label="Jeux du casino">
+          <button class="game-card" data-game="blackjack" role="tab" aria-selected="true">
+            <span class="game-symbol">21</span>
+            <strong>Blackjack</strong>
+            <span>Affronte le croupier</span>
+          </button>
+          <button class="game-card" data-game="poker" role="tab" aria-selected="false">
+            <span class="game-symbol">♠</span>
+            <strong>Poker Texas Hold’em</strong>
+            <span>Bluffe et forme la meilleure main</span>
+          </button>
+          <button class="game-card" data-game="roulette" role="tab" aria-selected="false">
+            <span class="game-symbol">0</span>
+            <strong>Roulette</strong>
+            <span>Mise sur les numéros ou les couleurs</span>
+          </button>
+          <button class="game-card" data-game="machines" role="tab" aria-selected="false">
+            <span class="game-symbol">7</span>
+            <strong>Machines à sous</strong>
+            <span>Mises de 1 $ à 500 $</span>
+          </button>
+          <button class="game-card" data-game="roue" role="tab" aria-selected="false">
+            <span class="game-symbol">🎡</span>
+            <strong>Roue de la fortune</strong>
+            <span>Tirage mensuel avec lots RP</span>
+          </button>
+          <button class="game-card" data-game="tombola" role="tab" aria-selected="false">
+            <span class="game-symbol">#</span>
+            <strong>Tombola</strong>
+            <span>Tente de gagner le lot du tirage</span>
+          </button>
+        </div>
+
+        <article class="tutorial" id="tutorial-blackjack" role="tabpanel">
+          <h3>Comment jouer au Blackjack</h3>
+          <p>L’objectif est d’obtenir une main dont la valeur est la plus proche possible de 21, sans la dépasser.</p>
+          <ol class="steps">
+            <li>Tu places ta mise, puis reçois deux cartes face visible.</li>
+            <li>Les cartes numérotées valent leur nombre, les figures valent 10 et l’As vaut 1 ou 11.</li>
+            <li>Choisis « tirer » une carte supplémentaire ou « rester » avec ta main.</li>
+            <li>À 21 ou avec une meilleure main que le croupier sans dépassement, tu gagnes.</li>
+          </ol>
+          <p class="note">Limites de mise : 10 $ à 10 000 $. Dépasser 21 signifie perdre immédiatement.</p>
+        </article>
+
+        <article class="tutorial" id="tutorial-poker" role="tabpanel" hidden>
+          <h3>Comment jouer au Poker Texas Hold’em</h3>
+          <p>Chaque joueur combine ses deux cartes privées avec cinq cartes communes pour former la meilleure combinaison.</p>
+          <ol class="steps">
+            <li>Les deux joueurs à gauche du donneur posent les blindes, puis chaque joueur reçoit deux cartes.</li>
+            <li>Après le premier tour, mise ou abandon : la manche continue avec trois cartes communes.</li>
+            <li>Une quatrième carte commune puis un dernier tour de mises sont suivis d’une cinquième carte.</li>
+            <li>Les joueurs encore en jeu montrent leurs cartes : la meilleure combinaison gagne le pot.</li>
+          </ol>
+          <p class="note">Tables libres proposées. Le tournoi hebdomadaire utilise une mise d’entrée, une cagnotte et un classement annoncés en avance.</p>
+        </article>
+
+        <article class="tutorial" id="tutorial-roulette" role="tabpanel" hidden>
+          <h3>Comment jouer à la Roulette</h3>
+          <p>Tu paries sur un numéro ou un groupe de cases avant que la bille soit lancée.</p>
+          <ol class="steps">
+            <li>Place ta mise sur un numéro, une couleur, une paire ou une tranche.</li>
+            <li>Le croupier lance la bille sur la roulette en mouvement.</li>
+            <li>La bille s’arrête sur une case : les mises correspondantes gagnent.</li>
+            <li>Plus le résultat est précis, plus le gain proposé est élevé.</li>
+          </ol>
+          <p class="note">Limites de mise : 10 $ à 10 000 $. Exemples courants : rouge/noir, pair/impair ou douzaine.</p>
+        </article>
+
+        <article class="tutorial" id="tutorial-machines" role="tabpanel" hidden>
+          <h3>Comment jouer aux Machines à sous</h3>
+          <p>Choisis ta mise, lance la machine et regarde les symboles affichés.</p>
+          <ol class="steps">
+            <li>Sélectionne une mise comprise entre 1 $ et 500 $.</li>
+            <li>Lance la machine auprès du croupier ou du point de jeu RP.</li>
+            <li>Attends l’arrêt complet des rouleaux.</li>
+            <li>Une combinaison gagnante est annoncée selon la table de paiement affichée.</li>
+          </ol>
+          <p class="note">Une dette de jeu se règle en RP et ne justifie aucun conflit.</p>
+        </article>
+
+        <article class="tutorial" id="tutorial-roue" role="tabpanel" hidden>
+          <h3>Comment participer à la Roue de la fortune</h3>
+          <p>La roue est un tirage mensuel organisé par la direction du casino.</p>
+          <ol class="steps">
+            <li>Attends l’annonce officielle de la date et des conditions de participation.</li>
+            <li>Inscris-toi auprès du personnel si l’événement est limité.</li>
+            <li>Présente-toi à l’heure annoncée devant la roue.</li>
+            <li>Le gagnant reçoit un lot RP : cartes VIP, véhicules ou tenues selon l’annonce.</li>
+          </ol>
+        </article>
+
+        <article class="tutorial" id="tutorial-tombola" role="tabpanel" hidden>
+          <h3>Comment participer à la Tombola</h3>
+          <p>Choisis une tombola ouverte, génère ta commande et règle-la auprès du personnel du casino.</p>
+          <ol class="steps">
+            <li>Indique ton pseudonyme RP et le nombre de tickets souhaités.</li>
+            <li>Garde le code de transaction généré pour suivre ta commande.</li>
+            <li>Règle le montant demandé en jeu ; la commande reste en attente jusqu’à validation.</li>
+            <li>Une fois vérifiée, tes numéros apparaissent sur cette page et participent au tirage.</li>
+          </ol>
+          <p class="note">N’achète aucun ticket sans paiement : une demande en attente n’est pas validée.</p>
+        </article>
       </section>
 
       <section id="evenements">
@@ -640,240 +819,136 @@
             </tr>
           </table>
         </div>
-        <h3>Scènes proposées aux joueurs</h3>
-        <ul>
-          <li>Rendez-vous d’affaires discrets dans les salons privés.</li>
-          <li>
-            Négociations entre groupes, avec le casino comme terrain neutre.
-          </li>
-          <li>Infiltrations de policiers ou de journalistes.</li>
-          <li>Intrigues, trahisons et séduction aux tables.</li>
-          <li>Enquêtes sur des fraudes, des tricheries ou des disparitions.</li>
-          <li>
-            Quêtes RP déclenchées par le casino, par exemple retrouver un joueur
-            endetté.
-          </li>
-        </ul>
       </section>
-
-      <section id="blanchiment">
-        <h2>Blanchiment d’argent</h2>
+      <section id="bar">
+        <h2>Le bar du Pavillon</h2>
+        <p>
+          Cocktails aux saveurs d’Asie impériale, grands classiques revisités,
+          boissons sans alcool, champagnes et spiritueux.
+        </p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <h3>Signatures du Dragon</h3>
+            <ul>
+              <li><b>Dragon Rouge</b><b>150 $</b><small>Vodka, litchi, grenadine, citron vert</small></li>
+              <li><b>Jade Impérial</b><b>160 $</b><small>Gin, matcha, jasmin, citron vert</small></li>
+              <li><b>Lanterne d’Or</b><b>150 $</b><small>Rhum ambré, mangue, gingembre</small></li>
+              <li><b>Perle de Shanghai</b><b>170 $</b><small>Saké, litchi, yuzu</small></li>
+              <li><b>Nuit de Macao</b><b>180 $</b><small>Whisky, miel, cannelle, orange</small></li>
+              <li><b>Fortune du Joueur</b><b>160 $</b><small>Tequila, ananas, piment, citron</small></li>
+            </ul>
+          </article>
+          <article class="menu-card">
+            <h3>Les classiques</h3>
+            <ul>
+              <li><b>Mojito</b><b>110 $</b><small>Rhum blanc, menthe, citron vert</small></li>
+              <li><b>Margarita</b><b>120 $</b><small>Tequila, triple sec, citron vert</small></li>
+              <li><b>Cosmopolitan</b><b>120 $</b><small>Vodka, cranberry, triple sec</small></li>
+              <li><b>Old Fashioned</b><b>140 $</b><small>Bourbon, sucre, angostura</small></li>
+              <li><b>Piña Colada</b><b>120 $</b><small>Rhum, ananas, coco</small></li>
+              <li><b>Negroni</b><b>130 $</b><small>Gin, vermouth rouge, bitter</small></li>
+            </ul>
+          </article>
+          <article class="menu-card">
+            <h3>Sans alcool</h3>
+            <ul>
+              <li><b>Virgin Mojito</b><b>70 $</b><small>Menthe, citron vert, eau pétillante</small></li>
+              <li><b>Lychee Fizz</b><b>70 $</b><small>Litchi, citron, eau pétillante</small></li>
+              <li><b>Thé glacé au jasmin</b><b>50 $</b></li>
+              <li><b>Soda gingembre-citron</b><b>50 $</b></li>
+              <li><b>Jus frais</b><b>60 $</b><small>Mangue, ananas ou orange</small></li>
+            </ul>
+          </article>
+          <article class="menu-card">
+            <h3>Bulles et grands crus</h3>
+            <ul>
+              <li><b>Coupe de champagne</b><b>200 $</b></li>
+              <li><b>Bouteille de champagne</b><b>1 500 $</b><small>Service au salon</small></li>
+              <li><b>Saké premium</b><b>250 $</b><small>Servi tiède ou frais</small></li>
+              <li><b>Cognac vieux</b><b>300 $</b><small>Le verre</small></li>
+              <li><b>Whisky vieilli</b><b>280 $</b><small>Le verre</small></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section id="services">
+        <h2>Informations pour les services publics</h2>
+        <p>
+          Le casino est un établissement RP ouvert et géré dans le respect du
+          règlement du serveur. La direction peut accueillir les demandes
+          légales dans le cadre d’une procédure correcte.
+        </p>
+        <div class="cols">
+          <div>
+            <h3>Police et forces de l’ordre</h3>
+            <ul>
+              <li>Intervention uniquement selon les règles serveur.</li>
+              <li>Identification de la direction et du personnel lors du contrôle.</li>
+              <li>Respect des protocoles, des otages RP et des droits de visite.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Services légaux</h3>
+            <ul>
+              <li>Renseignements publics sur les activités et événements.</li>
+              <li>Transmission des informations disponibles dans un cadre RP.</li>
+              <li>Signalement direct des incidents à la direction.</li>
+            </ul>
+          </div>
+        </div>
         <p class="note">
-          Le blanchiment est un outil de jeu : équilibré, tracé côté staff et
-          générateur de RP.
+          Ce site vitrine ne publie aucune procédure interne, donnée sensible ou
+          fonctionnement technique réservé au personnel.
         </p>
-        <p>
-          Les groupes passent leur argent sale par l’achat puis le rachat de
-          jetons, les paris aux tables et les prestations du casino (soirées
-          privées, salons). Le casino prélève une commission.
-        </p>
-        <div class="tw">
-          <table>
-            <tr>
-              <th>Paramètre</th>
-              <th>Valeur proposée</th>
-            </tr>
-            <tr>
-              <td>Commission de base</td>
-              <td>20 %</td>
-            </tr>
-            <tr>
-              <td>Plafond quotidien par groupe</td>
-              <td class="ph">[à définir avec le staff]</td>
-            </tr>
-            <tr>
-              <td>Plafond hebdomadaire global</td>
-              <td class="ph">[à définir avec le staff]</td>
-            </tr>
-            <tr>
-              <td>Délai de traitement</td>
-              <td>15 à 30 minutes RP</td>
-            </tr>
-            <tr>
-              <td>Interlocuteur</td>
-              <td>Direction ou gérant, jamais un simple croupier</td>
-            </tr>
-          </table>
-        </div>
-        <h3>Avantages liés aux fights</h3>
-        <div class="tw">
-          <table>
-            <tr>
-              <th>Résultat</th>
-              <th>Effet sur la commission (1 semaine)</th>
-            </tr>
-            <tr>
-              <td>Groupe vainqueur du cycle</td>
-              <td class="win">−5 % (soit 15 %)</td>
-            </tr>
-            <tr>
-              <td>Groupe finaliste</td>
-              <td>Taux normal (20 %)</td>
-            </tr>
-            <tr>
-              <td>Groupe vaincu</td>
-              <td class="lose">+5 % (soit 25 %)</td>
-            </tr>
-            <tr>
-              <td>Groupe non participant</td>
-              <td>Taux normal, sans avantage</td>
-            </tr>
-          </table>
-        </div>
-        <p>
-          Bonus possibles : priorité de réservation des salons privés, plafond
-          légèrement relevé, titre RP « Maître du Casino » du mois.
-        </p>
-        <h3>Garde-fous</h3>
-        <ul>
-          <li>Bonus temporaires et non cumulables au-delà d’un cycle.</li>
-          <li>Aucun groupe ne garde l’avantage plus de 2 cycles de suite.</li>
-          <li>
-            Chaque montant blanchi est journalisé et consultable par le staff.
-          </li>
-        </ul>
       </section>
-
-      <section id="fights">
-        <h2>Fights inter-groupes</h2>
-        <p>
-          Les groupes se départagent sur un ring plutôt que dans la rue. Cela
-          crée du spectacle et de la tension saine, sans guerre ouverte.
-        </p>
-        <div class="cols">
-          <div>
-            <h3>Format</h3>
-            <ul>
-              <li>Lieu : arène ou sous-sol du casino.</li>
-              <li>Formats : 1v1, 3v3 ou 5v5 selon l’activité.</li>
-              <li>
-                Corps à corps ; armes interdites sauf format annoncé à l’avance.
-              </li>
-              <li>Arbitre du casino et un représentant par groupe.</li>
-              <li>Inscription 48 h avant, avec la liste des combattants.</li>
-              <li>Paris possibles sur les combattants.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Fair-play</h3>
-            <ul>
-              <li>Sortir de la zone en plein combat vaut défaite.</li>
-              <li>
-                FearRP et PainRP respectés : un joueur K.O. est hors combat.
-              </li>
-              <li>Pas de vengeance hors du ring sans scène RP préalable.</li>
-              <li>Résultat définitif pour le cycle.</li>
-              <li>
-                Triche, intervention extérieure ou insulte HRP :
-                disqualification.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <h3>Déroulement</h3>
-        <ol class="ol">
-          <li>Annonce du fight (affiches, rumeurs RP).</li>
-          <li>Ouverture des paris.</li>
-          <li>Combats.</li>
-          <li>Remise des récompenses : taux, priorités, titres.</li>
-          <li>Après-fight au bar du casino.</li>
-        </ol>
-      </section>
-
-      <section id="acces">
-        <h2>Cartes d’accès et doorlock</h2>
-        <p>
-          Chaque zone est protégée par un doorlock qui s’ouvre avec la bonne
-          carte, un item en inventaire. Choisis une carte pour voir les zones
-          qu’elle ouvre.
-        </p>
-        <div class="cards" role="group" aria-label="Types de cartes">
-          <button class="card" data-k="membre" aria-pressed="true">
-            <span class="t">Membre</span><span class="s">Clients inscrits</span>
-          </button>
-          <button class="card" data-k="vip" aria-pressed="false">
-            <span class="t">VIP</span><span class="s">Clients prestigieux</span>
-          </button>
-          <button class="card" data-k="staff" aria-pressed="false">
-            <span class="t">Staff</span><span class="s">Employés</span>
-          </button>
-          <button class="card" data-k="secu" aria-pressed="false">
-            <span class="t">Sécurité</span><span class="s">Agents</span>
-          </button>
-          <button class="card" data-k="dir" aria-pressed="false">
-            <span class="t">Direction</span
-            ><span class="s">Directeur, gérant</span>
-          </button>
-          <button class="card" data-k="coffre" aria-pressed="false">
-            <span class="t">Coffre</span
-            ><span class="s">Directeur + 1 secours</span>
-          </button>
-        </div>
-        <div class="zones" id="zones" aria-live="polite"></div>
-        <h3>Spécifications techniques</h3>
-        <ul>
-          <li>
-            Items : <code>casino_card_member</code>,
-            <code>casino_card_vip</code>, <code>casino_card_staff</code>,
-            <code>casino_card_security</code>,
-            <code>casino_card_director</code>, <code>casino_card_vault</code>.
-          </li>
-          <li>
-            Métadonnées : nom du titulaire, numéro unique, niveau d’accès, date
-            d’émission, date d’expiration (optionnelle).
-          </li>
-          <li>
-            Doorlock : chaque porte liée à un ou plusieurs items autorisés
-            (<code>ox_doorlock</code>, <code>qb-doorlock</code> ou équivalent).
-          </li>
-          <li>Logs : porte, titulaire et heure pour chaque ouverture.</li>
-          <li>
-            Révocation d’une carte perdue, volée ou retirée, par son numéro.
-          </li>
-          <li>
-            Émission depuis un poste administratif réservé à la direction.
-          </li>
-        </ul>
-      </section>
-
       <section id="vip">
-        <h2>VIP et carte de membre</h2>
-        <div class="cols">
-          <div>
-            <h3>Carte Membre</h3>
-            <p>
-              Prix : <span class="ph">[à définir]</span> · Validité illimitée ou
-              mensuelle.
-            </p>
+        <h2>Services VIP</h2>
+        <p>
+          Trois niveaux de carte sont proposés. L’obtention se fait à l’accueil
+          en jeu, après vérification du casier RP et du comportement.
+        </p>
+        <div class="price-grid">
+          <article class="price-card gold">
+            <h3>Carte Membre · Or</h3>
+            <span class="price">5 000 $</span>
+            <p><strong>Validité :</strong> illimitée ou mensuelle</p>
             <ul>
               <li>Accès aux salles de jeux.</li>
               <li>Tarifs réduits sur les consommations.</li>
-              <li>Invitations aux evenements.</li>
+              <li>Invitations aux événements.</li>
             </ul>
-          </div>
-          <div>
-            <h3>Carte VIP</h3>
-            <p>
-              Prix : <span class="ph">[à définir]</span> ou sur invitation ·
-              Validité mensuelle.
-            </p>
+          </article>
+          <article class="price-card ruby">
+            <h3>Carte Rubis · Pourpre</h3>
+            <span class="price">20 000 $</span>
+            <p><strong>Validité :</strong> mensuelle</p>
+            <ul>
+              <li>Tous les avantages de la carte Or.</li>
+              <li>Tables privées.</li>
+              <li>Boissons à tarif préférentiel.</li>
+              <li>Une invitation aux soirées Prestige.</li>
+            </ul>
+          </article>
+          <article class="price-card jade">
+            <h3>Carte VIP · Jade</h3>
+            <span class="price">75 000 $</span>
+            <p><strong>Validité :</strong> mensuelle ou sur invitation</p>
             <ul>
               <li>Salon VIP et tables privées.</li>
-              <li>Hôte attitré, boissons incluses.</li>
+              <li>Hôte attitré et boissons incluses.</li>
               <li>Accès prioritaire aux soirées Prestige.</li>
               <li>Réservation de salons pour réunions privées.</li>
-              <li>Enchères réservées.</li>
+              <li>Accès aux enchères réservées.</li>
             </ul>
-          </div>
+          </article>
         </div>
         <p>
-          Attribution après vérification du casier RP et du comportement. Le
-          casino peut refuser ou retirer une carte.
+          L’accès aux services VIP est soumis aux places disponibles et au
+          règlement du casino.
         </p>
         <p class="note">
-          Le casino est un terrain neutre : aucun règlement de comptes entre
-          groupes sans l’accord de la direction. Sanction : exclusion et
-          révocation de la carte.
+          Tout incident peut être signalé directement à la direction ou aux
+          services compétents du serveur.
         </p>
       </section>
 
@@ -950,6 +1025,8 @@
             Les tickets réservés par une commande non réglée sont libérés au
             bout de 48 h.
           </li>
+          <li>Maximum 50 tickets sur une même commande.</li>
+          <li>Maximum 3 commandes non réglées en même temps pour un participant.</li>
           <li>Chaque ticket a un numéro unique (DR-000001, DR-000002…).</li>
           <li>
             Le tirage a lieu une fois les ventes fermées. Il est vérifiable :
@@ -959,87 +1036,25 @@
           </li>
         </ul>
       </section>
-
-      <section id="braquage">
-        <h2>Braquage RP</h2>
-        <p class="note">
-          Un événement majeur, rare et scénarisé, jamais un simple farm.
-        </p>
-        <div class="cols">
-          <div>
-            <h3>Conditions</h3>
-            <ul>
-              <li>Police en service : <span class="ph">[ex. 6]</span>.</li>
-              <li>
-                Sécurité du casino en service : <span class="ph">[ex. 2]</span>.
-              </li>
-              <li>Équipe de 4 à 6 braqueurs.</li>
-              <li>1 braquage par semaine maximum.</li>
-              <li>
-                Préparation obligatoire : repérage, informations, matériel.
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>Butin</h3>
-            <ul>
-              <li>Argent sale, jetons et objets de valeur RP.</li>
-              <li>Montant plafonné pour protéger l’économie.</li>
-              <li>
-                Une partie des jetons est tracée et non blanchissable tout de
-                suite.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <h3>Déroulé type</h3>
-        <ol class="ol">
-          <li>Repérage des rondes, horaires et salle de contrôle.</li>
-          <li>Obtention d’une carte : vol, corruption ou copie.</li>
-          <li>Désactivation de l’alarme et des caméras.</li>
-          <li>Infiltration avec la carte ou par crochetage.</li>
-          <li>
-            Coffre : carte Coffre et une étape de plus (code, thermite,
-            perceuse).
-          </li>
-          <li>Récupération du butin sous alarme silencieuse.</li>
-          <li>Fuite et poursuite RP.</li>
-        </ol>
-        <h3>Règles RP</h3>
-        <ul>
-          <li>
-            FearRP obligatoire envers otages et personnel, avec un nombre
-            d’otages maximum <span class="ph">[X]</span>.
-          </li>
-          <li>La direction peut négocier avec les braqueurs.</li>
-          <li>
-            Après le braquage, fermeture temporaire pour enquête interne, avec
-            scène RP.
-          </li>
-          <li>
-            La direction ne bloque pas les braquages légitimes, ne favorise
-            aucun groupe et ne fait pas de métagaming avec caméras ou logs.
-          </li>
-        </ul>
-      </section>
-
       <section id="reglement">
         <h2>Règlement intérieur</h2>
         <ol>
-          <li>Respect de tous les clients et employés.</li>
+          <li>Le casino est un terrain neutre : respecter clients, employés et groupes présents.</li>
           <li>
             Pas d’arme sortie dans l’enceinte, sauf police ou événement
             autorisé.
           </li>
           <li>
-            Pas de règlement de comptes entre groupes sans accord de la
-            direction.
+            Aucun règlement de comptes entre groupes sans accord préalable de la direction.
           </li>
           <li>Pas de triche aux tables, sauf RP scénarisée et jouée.</li>
           <li>Tenue correcte dans les zones VIP.</li>
+          <li>Les masques et cagoules sont interdits sauf soirée masquée ou scène validée.</li>
+          <li>Les mises se font en jetons du casino ; les dettes se règlent en RP.</li>
+          <li>Les cartes Membre, Rubis et VIP sont personnelles et non transférables.</li>
+          <li>Tout bug ou exploit se signale au staff et ne doit jamais être exploité.</li>
           <li>
-            Sanctions : avertissement, exclusion temporaire, retrait de carte,
-            bannissement RP.
+            Sanctions : avertissement, exclusion temporaire ou bannissement RP.
           </li>
           <li>
             Décisions de la direction définitives, sauf recours auprès du staff
@@ -1047,158 +1062,31 @@
           </li>
         </ol>
       </section>
-
-      <section id="staff">
-        <h2>Demandes au staff</h2>
-        <div class="tw">
-          <table>
-            <tr>
-              <th>Demande</th>
-              <th>Détails</th>
-            </tr>
-            <tr>
-              <td>Activité illégale encadrée</td>
-              <td>Blanchiment avec plafonds et logs</td>
-            </tr>
-            <tr>
-              <td>Items de cartes d’accès</td>
-              <td>6 types avec métadonnées</td>
-            </tr>
-            <tr>
-              <td>Doorlock du casino</td>
-              <td>Portes configurées avec les items autorisés</td>
-            </tr>
-            <tr>
-              <td>Zone d’arène</td>
-              <td>Local dédié ou zone aménagée</td>
-            </tr>
-            <tr>
-              <td>Scénario de braquage</td>
-              <td>Validation du cadre, du butin et des conditions</td>
-            </tr>
-            <tr>
-              <td>Système de paris</td>
-              <td>Pour les fights et tournois, si possible</td>
-            </tr>
-            <tr>
-              <td>Panel de gestion</td>
-              <td>Émission et révocation des cartes</td>
-            </tr>
-            <tr>
-              <td>Communication</td>
-              <td>Annonces des événements sur le Discord</td>
-            </tr>
-          </table>
-        </div>
-        <h3>Transparence</h3>
-        <ul>
-          <li>
-            Rapport mensuel : activité, événements, incidents, chiffres de
-            blanchiment.
-          </li>
-          <li>Accès aux logs en cas de litige.</li>
-          <li>
-            Retrait de la gestion possible en cas de non-respect des règles.
-          </li>
-        </ul>
-        <h3>Plan de lancement</h3>
-        <div class="tw">
-          <table>
-            <tr>
-              <th>Phase</th>
-              <th>Durée</th>
-              <th>Actions</th>
-            </tr>
-            <tr>
-              <td>Préparation</td>
-              <td>1 semaine</td>
-              <td>Recrutement, cartes, doorlock, règlement</td>
-            </tr>
-            <tr>
-              <td>Ouverture</td>
-              <td>1 semaine</td>
-              <td>Soirée d’inauguration, cartes Membre</td>
-            </tr>
-            <tr>
-              <td>Lancement</td>
-              <td>2 semaines</td>
-              <td>Tournois, VIP, début du blanchiment</td>
-            </tr>
-            <tr>
-              <td>Fights et braquage</td>
-              <td>À partir du 2e mois</td>
-              <td>Premier cycle de fights, ouverture du braquage</td>
-            </tr>
-            <tr>
-              <td>Suivi</td>
-              <td>Continu</td>
-              <td>Bilans et ajustements avec le staff et les joueurs</td>
-            </tr>
-          </table>
-        </div>
-      </section>
-
-      <section id="engagement" style="border-bottom: 0">
-        <h2>Engagement</h2>
-        <p>
-          Je, soussigné Jake Walker, m’engage à gérer le casino dans le respect
-          du règlement du serveur, à rester impartial envers tous les groupes et
-          joueurs, à garantir un RP de qualité, à accepter les contrôles du
-          staff et à laisser la place en cas d’inactivité prolongée ou de
-          manquement grave.
-        </p>
-      </section>
+      
     </main>
 
     <footer>
-      <b>The Four Dragons · Jake Walker</b>Disponible pour un entretien ou toute
-      modification demandée.
+      <b>The Four Dragons · Jake Walker</b>
+      Casino de divertissement, jeux, événements et accueil VIP.
     </footer>
 
     <script src="tombola-config.js"></script>
     <script src="tombola.js" defer></script>
     <script>
       (function () {
-        var Z = [
-          "Hall d’entrée",
-          "Salles de jeux",
-          "Salon VIP",
-          "Backstage",
-          "Salle de contrôle",
-          "Bureau de direction",
-          "Salle des coffres",
-        ];
-        var A = {
-          membre: [0, 1],
-          vip: [0, 1, 2],
-          staff: [0, 1, 3],
-          secu: [0, 1, 3, 4],
-          dir: [0, 1, 2, 3, 4, 5],
-          coffre: [6],
-        };
-        var box = document.getElementById("zones");
-        function show(k) {
-          box.innerHTML = "";
-          Z.forEach(function (z, i) {
-            var ok = A[k].indexOf(i) > -1,
-              d = document.createElement("div");
-            d.className = "zone" + (ok ? " ok" : "");
-            d.innerHTML =
-              "<b>" + z + "</b><span>" + (ok ? "Accès" : "Fermé") + "</span>";
-            box.appendChild(d);
-          });
-        }
-        var btns = document.querySelectorAll(".card");
-        btns.forEach(function (b) {
-          b.addEventListener("click", function () {
-            btns.forEach(function (x) {
-              x.setAttribute("aria-pressed", "false");
+        var cards = document.querySelectorAll(".game-card");
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            cards.forEach(function (item) {
+              item.setAttribute("aria-selected", "false");
             });
-            b.setAttribute("aria-pressed", "true");
-            show(b.dataset.k);
+            card.setAttribute("aria-selected", "true");
+            document.querySelectorAll(".tutorial").forEach(function (tutorial) {
+              tutorial.hidden = true;
+            });
+            document.getElementById("tutorial-" + card.dataset.game).hidden = false;
           });
         });
-        show("membre");
       })();
     </script>
   </body>
